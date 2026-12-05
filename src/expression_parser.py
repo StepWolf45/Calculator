@@ -3,6 +3,7 @@
 import math
 
 from operations import add, divide, modulo, multiply, subtract
+
 from operations_scientific import ceil, cos, floor, power, sin, square_root
 
 BINARY = {

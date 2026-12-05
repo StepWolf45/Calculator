@@ -1,0 +1,6 @@
+# Покрытие кода: gui.py и main.py исключены
+[tool.coverage.run]
+omit = ["src/gui.py", "src/main.py"]
+
+[tool.coverage.report]
+show_missing = true

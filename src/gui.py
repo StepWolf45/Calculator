@@ -6,13 +6,13 @@ from pathlib import Path
 from expression_parser import evaluate
 from history import History
 from memory import Memory
+from version import VERSION
 
 BG = "#1b1b2f"
 DISPLAY_BG = "#16213e"
 FG = "#f5f6fa"
 MUTED = "#8a8fa8"
 
-# стиль кнопки: (обычный цвет, цвет при наведении)
 STYLES = {
     "digit": ("#2f3640", "#414b57"),
     "op":    ("#e67e22", "#f39c12"),
@@ -24,9 +24,8 @@ STYLES = {
 
 FONT_DISPLAY = ("Segoe UI", 24, "bold")
 FONT_BUTTON = ("Segoe UI", 12, "bold")
-FONT_MEM = ("Segoe UI", 12)
+FONT_MEM = ("Segoe UI", 9)
 
-# (текст кнопки, стиль); раскладка — по 4 кнопки в ряд, сверху вниз
 BUTTONS = [
     ("(", "op"),    (")", "op"),    ("⌫", "clear"), ("C", "clear"),
     ("7", "digit"), ("8", "digit"), ("9", "digit"), ("/", "op"),
@@ -38,20 +37,18 @@ BUTTONS = [
     ("m+", "mem"),  ("m-", "mem"),  ("mc", "mem"),  ("mr", "mem"),
 ]
 
-# кнопки-функции вставляют имя с открывающей скобкой: sin -> "sin("
 FUNCTION_BUTTONS = {"sin", "cos", "floor", "ceil"}
 
 
 class CalculatorApp:
     def __init__(self, root, history_path=None):
         self.root = root
-        self.root.title("Калькулятор")
+        self.root.title(f"Калькулятор v{VERSION}")
         self.root.resizable(False, False)
         self.root.configure(bg=BG)
 
         self.expr = tk.StringVar()
         self.mem = Memory()
-        # history_path=None — история только в памяти (удобно для тестов)
         if history_path is None:
             history_path = Path.home() / ".calculator_history.json"
         self.history = History(history_path)
@@ -62,8 +59,6 @@ class CalculatorApp:
         self.mem_label.grid(row=0, column=0, columnspan=4,
                             sticky="ew", padx=10)
 
-        # readonly: поле само не вставляет символы, весь ввод идёт через _on_key,
-        # иначе напечатанный символ появлялся бы дважды — у курсора и в конце строки
         entry = tk.Entry(
             root,
             textvariable=self.expr,

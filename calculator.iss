@@ -1,10 +1,15 @@
 ; Inno Setup: установочный пакет калькулятора для Windows
-; Сначала соберите exe:  pyinstaller --onefile --windowed --name Calculator gui.py
-; Затем откройте этот файл в Inno Setup и нажмите Compile (или: iscc calculator.iss)
+; Сначала соберите exe:  pyinstaller --onefile --windowed --name Calculator src/main.py
+; Затем: iscc calculator.iss
+; Версия передаётся параметром: iscc /DAppVersion=1.2 calculator.iss
+
+#ifndef AppVersion
+  #define AppVersion "0.0-dev"
+#endif
 
 [Setup]
 AppName=Калькулятор
-AppVersion=1.0
+AppVersion={#AppVersion}
 AppPublisher=КБ-3, практическая работа 4
 DefaultDirName={autopf}\Calculator
 DefaultGroupName=Калькулятор

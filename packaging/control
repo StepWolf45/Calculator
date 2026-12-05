@@ -1,0 +1,9 @@
+Package: calculator
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: KB-3 student group
+Description: Calculator with scientific functions, memory and history
+ GUI calculator: arithmetic, scientific functions (sin, cos, power, sqrt,
+ floor, ceil), memory (m+, m-, mc, mr) and expression history.

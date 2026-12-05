@@ -10,10 +10,8 @@ class CalculatorApp:
 
         self.expr = tk.StringVar()
 
-        # объект памяти (m+, m-, mc, mr)
         self.mem = Memory()
 
-        # поле ввода
         entry = tk.Entry(
             root,
             textvariable=self.expr,
@@ -24,7 +22,6 @@ class CalculatorApp:
         )
         entry.grid(row=0, column=0, columnspan=4, sticky="nsew", padx=4, pady=4)
 
-        # (текст, строка, столбец)
         buttons = [
             ("7", 1, 0), ("8", 1, 1), ("9", 1, 2), ("/", 1, 3),
             ("4", 2, 0), ("5", 2, 1), ("6", 2, 2), ("*", 2, 3),
@@ -50,9 +47,6 @@ class CalculatorApp:
         for j in range(4):
             root.grid_columnconfigure(j, weight=1)
 
-    # ------------------------------------------------------------------
-    # обработчики
-    # ------------------------------------------------------------------
     def on_button(self, text):
         """Единая точка входа для всех кнопок."""
         if text == "C":
@@ -68,7 +62,6 @@ class CalculatorApp:
         elif text == "mr":
             self.expr.set(str(self.mem.mr()))
         else:
-            # цифры, точка, операторы, sin, cos, ^, √, floor, ceil, %
             self.expr.set(self.expr.get() + text)
 
     def _current_value(self):

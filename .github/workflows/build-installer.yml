@@ -26,7 +26,7 @@ jobs:
         run: python -m pytest -v
 
       - name: Build exe (PyInstaller)
-        run: pyinstaller --onefile --windowed --name Calculator main.py
+        run: pyinstaller --onefile --windowed --name Calculator src/main.py
 
       - name: Build installer (Inno Setup)
         run: iscc calculator.iss

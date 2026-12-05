@@ -146,7 +146,6 @@ class CalculatorApp:
             return
         try:
             for op in ("+", "-", "*", "/", "%", "^"):
-                # ищем оператор начиная со 2-го символа: первый может быть минусом числа
                 idx = raw.find(op, 1)
                 if idx > 0:
                     a, b = float(raw[:idx]), float(raw[idx + 1:])

@@ -31,7 +31,7 @@ jobs:
 
       - name: Resolve version from tag
         run: |
-          if ("${{ github.ref_name }}" -match '^v(.+)$') { $v = $Matches[1] } else { $v = "0.0-dev" }
+          if ("${{ github.ref_name }}" -match '^v(.+)$') { $v = $Matches[1] } else { $v = "0.0~dev" }
           echo "APP_VERSION=$v" >> $env:GITHUB_ENV
           Set-Content -Path src/version.py -Value "VERSION = `"$v`""
 
@@ -71,7 +71,7 @@ jobs:
 
       - name: Resolve version from tag
         run: |
-          V="${GITHUB_REF_NAME#v}"; [ "$V" = "$GITHUB_REF_NAME" ] && V="0.0-dev"
+          V="${GITHUB_REF_NAME#v}"; [ "$V" = "$GITHUB_REF_NAME" ] && V="0.0~dev"
           echo "APP_VERSION=$V" >> $GITHUB_ENV
           echo "VERSION = \"$V\"" > src/version.py
 

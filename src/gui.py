@@ -2,8 +2,7 @@
 
 import tkinter as tk
 
-from operations import add, subtract, multiply, divide, modulo
-from operations_scientific import sin, cos, power, square_root, floor, ceil
+from expression_parser import evaluate
 from memory import Memory
 
 BG = "#1b1b2f"
@@ -25,14 +24,17 @@ FONT_BUTTON = ("Segoe UI", 12, "bold")
 FONT_MEM = ("Segoe UI", 9)
 
 BUTTONS = [
+    ("(", "op"),    (")", "op"),    ("⌫", "clear"), ("C", "clear"),
     ("7", "digit"), ("8", "digit"), ("9", "digit"), ("/", "op"),
     ("4", "digit"), ("5", "digit"), ("6", "digit"), ("*", "op"),
     ("1", "digit"), ("2", "digit"), ("3", "digit"), ("-", "op"),
     ("0", "digit"), (".", "digit"), ("=", "eq"),    ("+", "op"),
     ("sin", "sci"), ("cos", "sci"), ("^", "sci"),   ("√", "sci"),
-    ("floor", "sci"), ("ceil", "sci"), ("%", "op"), ("C", "clear"),
+    ("floor", "sci"), ("ceil", "sci"), ("%", "op"), ("π", "sci"),
     ("m+", "mem"),  ("m-", "mem"),  ("mc", "mem"),  ("mr", "mem"),
 ]
+
+FUNCTION_BUTTONS = {"sin", "cos", "floor", "ceil"}
 
 
 class CalculatorApp:
@@ -70,7 +72,7 @@ class CalculatorApp:
         for i, (text, style) in enumerate(BUTTONS):
             self._add_button(text, style, row=2 + i // 4, col=i % 4)
 
-        for r in range(9):
+        for r in range(10):
             root.grid_rowconfigure(r, weight=1)
         for c in range(4):
             root.grid_columnconfigure(c, weight=1)
@@ -100,6 +102,8 @@ class CalculatorApp:
         """Единая точка входа для всех кнопок."""
         if text == "C":
             self.expr.set("")
+        elif text == "⌫":
+            self.expr.set(self.expr.get()[:-1])
         elif text == "=":
             self.calculate()
         elif text == "m+":
@@ -113,13 +117,15 @@ class CalculatorApp:
             self._update_mem_label()
         elif text == "mr":
             self.expr.set(self._fmt(self.mem.m_recall()))
+        elif text in FUNCTION_BUTTONS:
+            self.expr.set(self.expr.get() + text + "(")
         else:
             self.expr.set(self.expr.get() + text)
 
     def _on_key(self, event):
-        """Ввод с клавиатуры: цифры, операторы, Enter, Backspace, Esc."""
+        """Ввод с клавиатуры: цифры, операторы, скобки, буквы (имена функций)."""
         ch = event.char
-        if ch and (ch.isdigit() or ch in ".+-*/%^"):
+        if ch and (ch.isdigit() or ch.isalpha() or ch in ".+-*/%^()"):
             self.expr.set(self.expr.get() + ch)
         elif event.keysym in ("Return", "KP_Enter"):
             self.calculate()
@@ -133,51 +139,19 @@ class CalculatorApp:
         self.mem_label.config(text=f"M = {self._fmt(v)}" if v != 0 else "")
 
     def _current_value(self):
-        """Текущее число из поля ввода (0.0, если пусто/мусор)."""
+        """Текущее число из поля ввода (0.0, если пусто или там выражение)."""
         try:
             return float(self.expr.get())
         except ValueError:
             return 0.0
 
     def calculate(self):
-        """Вычислить выражение и показать результат."""
+        """Вычислить выражение парсером и показать результат."""
         raw = self.expr.get().strip()
         if not raw:
             return
         try:
-            for op in ("+", "-", "*", "/", "%", "^"):
-                idx = raw.find(op, 1)
-                if idx > 0:
-                    a, b = float(raw[:idx]), float(raw[idx + 1:])
-                    result = {
-                        "+": add,
-                        "-": subtract,
-                        "*": multiply,
-                        "/": divide,
-                        "%": modulo,
-                        "^": power,
-                    }[op](a, b)
-                    self.expr.set(self._fmt(result))
-                    return
-
-            if raw.startswith("sin"):
-                self.expr.set(self._fmt(sin(float(raw[3:]))))
-                return
-            if raw.startswith("cos"):
-                self.expr.set(self._fmt(cos(float(raw[3:]))))
-                return
-            if raw.startswith("√"):
-                self.expr.set(self._fmt(square_root(float(raw[1:]))))
-                return
-            if raw.startswith("floor"):
-                self.expr.set(self._fmt(floor(float(raw[5:]))))
-                return
-            if raw.startswith("ceil"):
-                self.expr.set(self._fmt(ceil(float(raw[4:]))))
-                return
-
-            self.expr.set(self._fmt(float(raw)))
-
+            self.expr.set(self._fmt(evaluate(raw)))
         except ZeroDivisionError:
             self.expr.set("Ошибка: деление на ноль")
         except (ValueError, OverflowError):
@@ -185,7 +159,7 @@ class CalculatorApp:
 
     @staticmethod
     def _fmt(x):
-        """Приведение к красивому формату float: 5.0 -> '5', 0.5 -> '0.5'."""
+        """Красивый вывод: 5.0 -> '5', 0.5 -> '0.5'."""
         if isinstance(x, float) and x.is_integer():
             return str(int(x))
         return str(x)

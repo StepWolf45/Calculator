@@ -26,6 +26,7 @@ CONSTANTS = {
     "pi": math.pi,
 }
 
+
 def tokenize(text):
     """Разбить строку на токены: ("num", 3.5), ("name", "sin"), ("op", "+")."""
     tokens = []
@@ -58,6 +59,7 @@ def tokenize(text):
         else:
             raise ValueError(f"Неизвестный символ: {ch}")
     return tokens
+
 
 class _Parser:
     def __init__(self, tokens):
@@ -128,4 +130,23 @@ class _Parser:
         if kind == "num":
             return val
         if kind == "name" and val in CONSTANTS:
-            return
+            return CONSTANTS[val]
+        if kind == "op" and val == "(":
+            value = self.parse_expr()
+            self.expect_op(")")
+            return value
+        if kind is None:
+            raise ValueError("Выражение оборвалось")
+        raise ValueError(f"Неожиданный токен: {val}")
+
+
+def evaluate(text):
+    """Вычислить выражение. Ошибки синтаксиса — ValueError, деление на 0 — ZeroDivisionError."""
+    tokens = tokenize(text)
+    if not tokens:
+        raise ValueError("Пустое выражение")
+    parser = _Parser(tokens)
+    result = parser.parse_expr()
+    if parser.pos != len(tokens):
+        raise ValueError("Лишние символы в конце выражения")
+    return result

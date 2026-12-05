@@ -9,6 +9,14 @@ __pycache__/
 # Кэш pytest
 .pytest_cache/
 
+# Сборка PyInstaller
+build/
+dist/
+*.spec
+
+# Результат сборки Inno Setup (CalculatorSetup.exe)
+installer/
+
 # Настройки редакторов
 .idea/
 .vscode/

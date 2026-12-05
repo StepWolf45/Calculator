@@ -6,6 +6,7 @@ from pathlib import Path
 from expression_parser import evaluate
 from history import History
 from memory import Memory
+from version import VERSION
 
 BG = "#1b1b2f"
 DISPLAY_BG = "#16213e"
@@ -23,7 +24,7 @@ STYLES = {
 
 FONT_DISPLAY = ("Segoe UI", 24, "bold")
 FONT_BUTTON = ("Segoe UI", 12, "bold")
-FONT_MEM = ("Segoe UI", 12)
+FONT_MEM = ("Segoe UI", 9)
 
 BUTTONS = [
     ("(", "op"),    (")", "op"),    ("⌫", "clear"), ("C", "clear"),
@@ -42,7 +43,7 @@ FUNCTION_BUTTONS = {"sin", "cos", "floor", "ceil"}
 class CalculatorApp:
     def __init__(self, root, history_path=None):
         self.root = root
-        self.root.title("Калькулятор")
+        self.root.title(f"Калькулятор v{VERSION}")
         self.root.resizable(False, False)
         self.root.configure(bg=BG)
 

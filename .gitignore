@@ -13,7 +13,7 @@ __pycache__/
 # Сборка PyInstaller
 build/
 dist/
-*.spec
+/*.spec
 
 # Результат сборки Inno Setup (CalculatorSetup.exe)
 installer/

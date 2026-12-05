@@ -6,6 +6,7 @@ import pytest
 
 from expression_parser import evaluate
 
+
 class TestBasicOps:
     def test_addition(self):
         assert evaluate("2+3") == 5

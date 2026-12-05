@@ -4,7 +4,7 @@
 ; Версия передаётся параметром: iscc /DAppVersion=1.2 calculator.iss
 
 #ifndef AppVersion
-  #define AppVersion "0.0-dev"
+  #define AppVersion "0.0~dev"
 #endif
 
 [Setup]

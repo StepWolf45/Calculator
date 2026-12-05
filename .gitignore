@@ -6,8 +6,9 @@ venv/
 __pycache__/
 *.py[cod]
 
-# Кэш pytest
+# Кэш pytest, ruff
 .pytest_cache/
+.ruff_cache/
 
 # Сборка PyInstaller
 build/
@@ -20,3 +21,5 @@ installer/
 # Настройки редакторов
 .idea/
 .vscode/
+
+.coverage

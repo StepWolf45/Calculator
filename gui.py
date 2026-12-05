@@ -1,5 +1,6 @@
 import tkinter as tk
-from operations import add, sub, mul, div, mod, sin, cos, power, sqrt, floor, ceil
+from operations import add, subtract, multiply, divide, modulo 
+from operations_scientific import sin, cos, power, square_root, floor, ceil
 from memory import Memory
 
 class CalculatorApp:
@@ -77,35 +78,32 @@ class CalculatorApp:
         if not raw:
             return
         try:
-            # бинарные операции: a op b
             for op in ("+", "-", "*", "/", "%", "^"):
                 if op in raw:
                     a_str, b_str = raw.split(op, 1)
                     a, b = float(a_str), float(b_str)
                     result = {
                         "+": add,
-                        "-": sub,
-                        "*": mul,
-                        "/": div,
-                        "%": mod,
+                        "-": subtract,
+                        "*": multiply,
+                        "/": divide,
+                        "%": modulo,
                         "^": power,
                     }[op](a, b)
                     self.expr.set(self._fmt(result))
                     return
 
-            # унарные операции: префикс + число
             if raw.startswith("sin"):
                 self.expr.set(self._fmt(sin(float(raw[3:])))); return
             if raw.startswith("cos"):
                 self.expr.set(self._fmt(cos(float(raw[3:])))); return
             if raw.startswith("√"):
-                self.expr.set(self._fmt(sqrt(float(raw[1:])))); return
+                self.expr.set(self._fmt(square_root(float(raw[1:])))); return
             if raw.startswith("floor"):
                 self.expr.set(self._fmt(floor(float(raw[5:])))); return
             if raw.startswith("ceil"):
                 self.expr.set(self._fmt(ceil(float(raw[4:])))); return
 
-            # просто число — оставляем как есть (нормализованное)
             self.expr.set(self._fmt(float(raw)))
 
         except ZeroDivisionError:
